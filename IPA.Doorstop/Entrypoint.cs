@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -20,9 +21,29 @@ namespace Doorstop
 
                 AppDomain.CurrentDomain.UnhandledException += (_, e) =>
                 {
-                    if (e.IsTerminating)
+                    var frames = new StackTrace((Exception)e.ExceptionObject).GetFrames();
+
+                    if (frames == null)
                     {
-                        MessageBox(IntPtr.Zero, ((Exception)e.ExceptionObject).ToString(), "BSIPA", MbIconError | MbSetForeground | MbSystemModal);
+                        return;
+                    }
+
+                    var corlib = typeof(object).Assembly;
+                    for (var i = frames.Length - 1; i >= 0; i--)
+                    {
+                        var assembly = frames[i].GetMethod()?.DeclaringType?.Assembly;
+
+                        if (assembly == null || assembly == corlib)
+                        {
+                            continue;
+                        }
+
+                        if (assembly.GetName().Name is "IPA.Loader" or "IPA.Injector" or "IPA.Doorstop")
+                        {
+                            MessageBox(IntPtr.Zero, ((Exception)e.ExceptionObject).ToString(), "BSIPA", MbIconError | MbSetForeground | MbSystemModal);
+                        }
+
+                        break;
                     }
                 };
 
