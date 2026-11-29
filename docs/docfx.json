@@ -7,8 +7,8 @@
       ],
       "exclude": [
         "**/BSIPA-Meta.csproj",
-        "**/IPA.csproj",
-        "**/IPA.Tests.csproj",
+        "**/BSIPA.csproj",
+        "**/BSIPA.Tests.csproj",
         "TMP Exporter/**.csproj",
         "BuildTools/**.csproj",
         "Doorstop/**.csproj",

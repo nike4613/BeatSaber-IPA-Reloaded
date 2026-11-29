@@ -1,8 +1,8 @@
 using System;
-using IPA;
-using IPA.Logging;
-using IPA.Config;
-using IPA.Config.Stores;
+using BSIPA;
+using BSIPA.Logging;
+using BSIPA.Config;
+using BSIPA.Config.Stores;
 
 namespace Demo
 {

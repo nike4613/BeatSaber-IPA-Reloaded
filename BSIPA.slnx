@@ -25,16 +25,16 @@
     </Project>
   </Folder>
   <Project Path="BSIPA-Meta/BSIPA-Meta.csproj">
-    <BuildDependency Project="IPA.Injector/IPA.Injector.csproj" />
-    <Platform Solution="*|x64" Project="x64" />
+    <BuildDependency Project="BSIPA.Injector/BSIPA.Injector.csproj" />
+    <Platform Project="x64" />
   </Project>
-  <Project Path="IPA.Doorstop/IPA.Doorstop.csproj" />
-  <Project Path="IPA.Injector/IPA.Injector.csproj">
+  <Project Path="BSIPA.Doorstop/BSIPA.Doorstop.csproj" />
+  <Project Path="BSIPA.Injector/BSIPA.Injector.csproj">
     <BuildDependency Project="BuildTools/CollectDependencies/CollectDependencies.csproj" />
     <BuildType Solution="Verbose_Release|*" Project="Release" />
     <BuildType Solution="Verbose|*" Project="Debug" />
   </Project>
-  <Project Path="IPA.Loader/IPA.Loader.csproj">
+  <Project Path="BSIPA.Loader/BSIPA.Loader.csproj">
     <BuildDependency Project="BuildTools/CollectDependencies/CollectDependencies.csproj" />
     <BuildType Solution="Verbose_Release|*" Project="Release" />
     <BuildType Solution="Verbose|*" Project="Debug" />

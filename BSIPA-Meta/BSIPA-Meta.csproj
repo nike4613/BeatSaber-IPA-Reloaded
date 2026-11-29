@@ -15,16 +15,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\IPA.Doorstop\IPA.Doorstop.csproj" ReferenceOutputAssembly="false" Private="false">
+    <ProjectReference Include="..\BSIPA.Doorstop\BSIPA.Doorstop.csproj" ReferenceOutputAssembly="false" Private="false">
       <SetPlatform>Platform=AnyCPU</SetPlatform>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
     </ProjectReference>
-    <ProjectReference Include="..\IPA.Injector\IPA.Injector.csproj" ReferenceOutputAssembly="false" Private="false">
+    <ProjectReference Include="..\BSIPA.Injector\BSIPA.Injector.csproj" ReferenceOutputAssembly="false" Private="false">
       <SetConfiguration>Configuration=$(NoVerboseConfig)</SetConfiguration>
       <SetPlatform>Platform=AnyCPU</SetPlatform>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
     </ProjectReference>
-    <ProjectReference Include="..\IPA.Loader\IPA.Loader.csproj" ReferenceOutputAssembly="false" Private="false">
+    <ProjectReference Include="..\BSIPA.Loader\BSIPA.Loader.csproj" ReferenceOutputAssembly="false" Private="false">
       <SetConfiguration>Configuration=$(NoVerboseConfig)</SetConfiguration>
       <SetPlatform>Platform=AnyCPU</SetPlatform>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
@@ -35,12 +35,12 @@
     <Message Text="Packing..." Importance="High" />
     <Message Text="Results will be put in $(OutputPath)" Importance="High" />
     <ItemGroup>
-      <InputDlls Include="$(SolutionDir)IPA.Injector\bin\$(NoVerboseConfig)\net472\**\*" Exclude="$(SolutionDir)IPA.Injector\bin\$(NoVerboseConfig)\net472\Libraries\**\*" />
-      <DoorstopDlls Include="$(SolutionDir)IPA.Doorstop\bin\$(Configuration)\net472\IPA.Doorstop.*" />
-      <DoorstopFiles Include="$(SolutionDir)IPA.Doorstop\bin\$(Configuration)\net472\**\*" Exclude="@(DoorstopDlls)" />
+      <InputDlls Include="$(SolutionDir)BSIPA.Injector\bin\$(NoVerboseConfig)\net472\**\*" Exclude="$(SolutionDir)BSIPA.Injector\bin\$(NoVerboseConfig)\net472\Libraries\**\*" />
+      <DoorstopDlls Include="$(SolutionDir)BSIPA.Doorstop\bin\$(Configuration)\net472\BSIPA.Doorstop.*" />
+      <DoorstopFiles Include="$(SolutionDir)BSIPA.Doorstop\bin\$(Configuration)\net472\**\*" Exclude="@(DoorstopDlls)" />
     </ItemGroup>
     <Copy SourceFiles="@(InputDlls)" DestinationFolder="$(OutputPath)%(RecursiveDir)" />
-    <Copy SourceFiles="@(DoorstopDlls)" DestinationFolder="$(OutputPath)IPA\" />
+    <Copy SourceFiles="@(DoorstopDlls)" DestinationFolder="$(OutputPath)BSIPA\" />
     <Copy SourceFiles="@(DoorstopFiles)" DestinationFolder="$(OutputPath)%(RecursiveDir)" />
     <RemoveDir Directories="$(OutputPath)Libraries\" />
   </Target>

@@ -46,12 +46,12 @@ uid: articles.start.user
     > [!NOTE]
     > At this point it is recommended to run the game once before continuing, to ensure that things are installed correctly.
     >
-    > The first run should create a `UserData` folder with `Beat Saber IPA.json` and `Disabled Mods.json`, as well as a
+    > The first run should create a `UserData` folder with `BSIPA.json` and `Disabled Mods.json`, as well as a
     > `Logs` folder with several subfolders with their own files. If these are created, then the installation was very
     > likely successful.
     >
     > [!TIP]
-    > If you are not installing BSIPA on Beat Saber, you probably want to go to the config at `UserData/Beat Saber IPA.json`
+    > If you are not installing BSIPA on Beat Saber, you probably want to go to the config at `UserData/BSIPA.json`
     > and set both of the following to `false`:
     >
     > ```json

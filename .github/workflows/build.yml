@@ -40,7 +40,7 @@ jobs:
       - name: Clear Nuget Cache
         run: dotnet nuget locals all --clear
       - name: Download Doorstop
-        run: ./IPA.Doorstop/Get-Doorstop.ps1
+        run: ./BSIPA.Doorstop/Get-Doorstop.ps1
       - name: Restore
         run: msbuild -t:Restore -m
       - name: Build

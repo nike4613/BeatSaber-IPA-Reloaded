@@ -14,16 +14,16 @@ but it should be enough to give a decent idea of how to do quick upgrades of exi
 
 There are basically 4 major concepts here:
 
-1. <xref:IPA.Logging.Logger>, the logging system.
-2. <xref:IPA.PluginAttribute>, which declares that this class is a plugin and how it should behave.
-3. <xref:IPA.InitAttribute>, which declares the constructor (and optionally other methods) as being
+1. <xref:BSIPA.Logging.Logger>, the logging system.
+2. <xref:BSIPA.PluginAttribute>, which declares that this class is a plugin and how it should behave.
+3. <xref:BSIPA.InitAttribute>, which declares the constructor (and optionally other methods) as being
    used for initialization.
-4. The lifecycle event attributes <xref:IPA.OnStartAttribute> and <xref:IPA.OnExitAttribute>.
+4. The lifecycle event attributes <xref:BSIPA.OnStartAttribute> and <xref:BSIPA.OnExitAttribute>.
 
 I reccommend you read the docs for each of those to get an idea for what they do.
 
 It is worth noting that this example is of a mod that *cannot* be enabled and disabled at runtime, as marked by
-[RuntimeOptions.SingleStartInit](xref:IPA.RuntimeOptions.SingleStartInit).
+[RuntimeOptions.SingleStartInit](xref:BSIPA.RuntimeOptions.SingleStartInit).
 
 ### What can be changed
 
@@ -120,11 +120,11 @@ your only interaction with the user's preferences.
 
 By default, it will be named the same as is in your plugin's manifest's `name` field, and will use the built-in `json` provider. This means
 that the file that will be loaded from will be `UserData/Demo Plugin.json` for our demo plugin. You can, however, control both of those by
-applying attributes to the <xref:IPA.Config.Config> parameter, namely <xref:IPA.Config.Config.NameAttribute> to control the name, and
-<xref:IPA.Config.Config.PreferAttribute> to control the type. If the type preferences aren't registered though, it will just fall back to JSON.
+applying attributes to the <xref:BSIPA.Config.Config> parameter, namely <xref:BSIPA.Config.Config.NameAttribute> to control the name, and
+<xref:BSIPA.Config.Config.PreferAttribute> to control the type. If the type preferences aren't registered though, it will just fall back to JSON.
 
 The config's behaviour can be found either later here, or in the remarks section of
-<xref:IPA.Config.Stores.GeneratedStore.Generated``1(IPA.Config.Config,System.Boolean)>.
+<xref:BSIPA.Config.Stores.GeneratedStore.Generated``1(BSIPA.Config.Config,System.Boolean)>.
 
 At this point, your main plugin file should look something like this:
 
@@ -145,7 +145,7 @@ But there is one caveat to this: because `SubThingsObject` is a reference type, 
 This is often undesireable. The obvious solution may be to simply change it to a `struct`, but that is both not supported *and* potentially
 undesirable for other reasons we'll get to later.
 
-Instead, you can use <xref:IPA.Config.Stores.Attributes.NonNullableAttribute>. Change the definition of `SubThings` to this:
+Instead, you can use <xref:BSIPA.Config.Stores.Attributes.NonNullableAttribute>. Change the definition of `SubThings` to this:
 
 [!code-cs[PluginConfig.cs#sub-basic-nonnull](./dev-resources/PluginConfig.cs?range=32-33)]
 
@@ -163,8 +163,8 @@ What about collection types?
 Well, you can use those too, but you have to use something new: a converter.
 
 You may be familiar with them if you have used something like the popular Newtonsoft.Json library before. In BSIPA, they lie in the
-<xref:IPA.Config.Stores.Converters> namespace. All converters either implement <xref:IPA.Config.Stores.IValueConverter> or derive from
-<xref:IPA.Config.Stores.ValueConverter`1>. You will mostly use them with an <xref:IPA.Config.Stores.Attributes.UseConverterAttribute>.
+<xref:BSIPA.Config.Stores.Converters> namespace. All converters either implement <xref:BSIPA.Config.Stores.IValueConverter> or derive from
+<xref:BSIPA.Config.Stores.ValueConverter`1>. You will mostly use them with an <xref:BSIPA.Config.Stores.Attributes.UseConverterAttribute>.
 
 To use them, we'll want to import them:
 
@@ -182,11 +182,11 @@ for such a member, then deciphering what exactly it means:
 
 [!code-cs[PluginConfig.cs#set-basic](./dev-resources/PluginConfig.cs?range=38-39)]
 
-The converter we're using here is <xref:IPA.Config.Stores.Converters.CollectionConverter`2>, a base type for converters of all kinds of
-collections. In fact, the <xref:IPA.Config.Stores.Converters.ListConverter`1> is derived from this, and uses it for most of its implementation.
-If a type implements <xref:System.Collections.Generic.ICollection`1>, <xref:IPA.Config.Stores.Converters.CollectionConverter`2> can convert it.
+The converter we're using here is <xref:BSIPA.Config.Stores.Converters.CollectionConverter`2>, a base type for converters of all kinds of
+collections. In fact, the <xref:BSIPA.Config.Stores.Converters.ListConverter`1> is derived from this, and uses it for most of its implementation.
+If a type implements <xref:System.Collections.Generic.ICollection`1>, <xref:BSIPA.Config.Stores.Converters.CollectionConverter`2> can convert it.
 
-It, like most other BSIPA provided aggregate converters, provides a type argument overload <xref:IPA.Config.Stores.Converters.CollectionConverter`3>
+It, like most other BSIPA provided aggregate converters, provides a type argument overload <xref:BSIPA.Config.Stores.Converters.CollectionConverter`3>
 to compose other converters with it to handle unusual element types.
 
 Now after all that, your plugin class has not changed, and your config class should look something like this:

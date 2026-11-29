@@ -5,11 +5,11 @@ if ($PSEdition -eq "Core") {
     return
 }
 
-# build IPA.Loader, load it, load System.Text.Json, and turn SelfConfig into a schema
+# build BSIPA.Loader, load it, load System.Text.Json, and turn SelfConfig into a schema
 
-$loaderProj = "../IPA.Loader/IPA.Loader.csproj"
-$loaderOut = "../IPA.Loader/bin/Release/net472"
-$loaderDll = "$loaderOut/IPA.Loader.dll"
+$loaderProj = "../BSIPA.Loader/BSIPA.Loader.csproj"
+$loaderOut = "../BSIPA.Loader/bin/Release/net472"
+$loaderDll = "$loaderOut/BSIPA.Loader.dll"
 
 & docfx metadata
 
@@ -23,16 +23,16 @@ if (Test-Path $loaderDll -PathType Leaf) {
 
     Write-Output "Generating Schema JSON"
 
-    # First load IPA.Loader, then System.Text.Json
+    # First load BSIPA.Loader, then System.Text.Json
     $loader = [System.Reflection.Assembly]::LoadFrom((Resolve-Path $loaderDll))
     $null = [System.Reflection.Assembly]::LoadFrom((Resolve-Path "$loaderOut/System.Text.Json.dll"))
 
-    # type will be [IPA.Config.SelfConfig]
+    # type will be [BSIPA.Config.SelfConfig]
 
     # Generate schema
     $exporterOptions = [System.Text.Json.Schema.JsonSchemaExporterOptions]::new()
     $exporterOptions.TreatNullObliviousAsNonNullable = $true
-    $selfConfigType = $loader.GetType("IPA.Config.SelfConfig", $true)
+    $selfConfigType = $loader.GetType("BSIPA.Config.SelfConfig", $true)
     $schema = [System.Text.Json.Schema.JsonSchemaExporter]::GetJsonSchemaAsNode([System.Text.Json.JsonSerializerOptions]::Default, $selfConfigType, $exporterOptions)
 
     $schema.ToString() | Out-File "other_api/config/_schema.json"
