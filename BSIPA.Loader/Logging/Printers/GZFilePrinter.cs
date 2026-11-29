@@ -1,8 +1,8 @@
 #nullable enable
-using Ionic.Zlib;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -132,7 +132,7 @@ namespace BSIPA.Logging.Printers
 
                 using (var istream = file.OpenRead())
                 using (var ostream = newFile.Create())
-                using (var gz = new GZipStream(ostream, CompressionMode.Compress, CompressionLevel.BestCompression, false))
+                using (var gz = new GZipStream(ostream, CompressionMode.Compress))
                     await istream.CopyToAsync(gz).ConfigureAwait(false);
 
                 file.Delete();
