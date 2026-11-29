@@ -34,6 +34,7 @@
   <Target Name="Assemble" AfterTargets="Build" Returns="$(OutputPath)">
     <Message Text="Packing..." Importance="High" />
     <Message Text="Results will be put in $(OutputPath)" Importance="High" />
+    <RemoveDir Directories="$(OutputPath)" />
     <ItemGroup>
       <InputDlls Include="$(SolutionDir)BSIPA.Injector\bin\$(NoVerboseConfig)\net472\**\*" Exclude="$(SolutionDir)BSIPA.Injector\bin\$(NoVerboseConfig)\net472\Libraries\**\*" />
       <DoorstopDlls Include="$(SolutionDir)BSIPA.Doorstop\bin\$(Configuration)\net472\BSIPA.Doorstop.*" />
