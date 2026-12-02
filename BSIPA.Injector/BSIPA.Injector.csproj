@@ -22,12 +22,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\Libs\Microsoft.CSharp.dll">
-      <Link>Libraries\Mono\Microsoft.CSharp.dll</Link>
+    <Content Include="..\Libs\System.Numerics.Vectors.dll">
+      <Link>Libraries\Mono\System.Numerics.Vectors.dll</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="..\Libs\netstandard.dll">
-      <Link>Libraries\Mono\netstandard.dll</Link>
+    <Content Include="..\Libs\System.ValueTuple.dll">
+      <Link>Libraries\Mono\System.ValueTuple.dll</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -35,12 +35,6 @@
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" Version="0.11.6" />
   </ItemGroup>
-
-  <Target Name="CopyValueTuple" AfterTargets="ResolveAssemblyReferences">
-    <ItemGroup>
-      <ReferenceCopyLocalPaths Include="@(ReferencePath)" Condition="'%(Filename)' == 'System.ValueTuple'" />
-    </ItemGroup>
-  </Target>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Message Text="Copying documentation" Importance="high" />

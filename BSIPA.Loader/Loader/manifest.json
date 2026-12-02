@@ -25,7 +25,6 @@
   "files": [
     "winhttp.dll",
     "Libs/0Harmony.dll",
-    "Libs/netstandard.dll",
     "Libs/Mono.Cecil.dll",
     "Libs/Hive.Versioning.dll",
     "Libs/System.Text.Json.dll"

@@ -1,6 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project>
 
+  <Import Project="$(MSBuildThisFileDirectory)BSIPA-Meta\BSIPA-Meta.csproj.user" Condition="Exists('$(MSBuildThisFileDirectory)BSIPA-Meta\BSIPA-Meta.csproj.user')" />
+
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <NoWarn>CA1031;CA1305;CA1303</NoWarn>
@@ -8,6 +10,8 @@
     <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
     <AnalysisMode>AllEnabledByDefault</AnalysisMode>
     <AnalysisLevel>latest</AnalysisLevel>
+    <FrameworkPathOverride Condition="'$(BeatSaberDir)' != ''">$(BeatSaberDir)\Beat Saber_Data\Managed</FrameworkPathOverride>
+    <FrameworkPathOverride Condition="'$(BeatSaberDir)' == ''">$(MSBuildThisFileDirectory)Refs\Managed</FrameworkPathOverride>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,5 +24,25 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
   </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="netstandard">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="UseGameFacades" BeforeTargets="FindReferenceAssembliesForReferences">
+    <ItemGroup>
+      <_GamePolyfillReference Include="@(ReferencePath)" Condition="'%(Filename)' == 'System.Memory' or '%(Filename)' == 'System.Buffers' or '%(Filename)' == 'System.Numerics.Vectors' or '%(Filename)' == 'System.Runtime.CompilerServices.Unsafe' or '%(Filename)' == 'System.Threading.Tasks.Extensions' or '%(Filename)' == 'System.ValueTuple'" />
+      <ReferencePath Remove="@(_GamePolyfillReference)" />
+      <ReferencePath Include="$(FrameworkPathOverride)\%(_GamePolyfillReference.Filename).dll" Condition="Exists('$(FrameworkPathOverride)\%(_GamePolyfillReference.Filename).dll')" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="DontShipGameFacades" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="Exists('$(FrameworkPathOverride)\%(Filename).dll') or '%(Filename)' == 'System.Numerics.Vectors' or '%(Filename)' == 'System.ValueTuple'" />
+    </ItemGroup>
+  </Target>
 
 </Project>
