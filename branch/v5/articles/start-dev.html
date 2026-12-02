@@ -84,8 +84,8 @@
 <p>What follows is a <em>very</em> barebones, and frankly not very useful plugin class, even as a starting point,
 but it should be enough to give a decent idea of how to do quick upgrades of existing mods for those who want to.</p>
 <pre><code class="lang-cs" name="Plugin.cs">using System;
-using IPA;
-using IPA.Logging;
+using BSIPA;
+using BSIPA.Logging;
 
 namespace Demo
 {
@@ -119,15 +119,15 @@ namespace Demo
 }
 </code></pre><p>There are basically 4 major concepts here:</p>
 <ol>
-<li>&lt;xref:IPA.Logging.Logger&gt;, the logging system.</li>
-<li>&lt;xref:IPA.PluginAttribute&gt;, which declares that this class is a plugin and how it should behave.</li>
-<li>&lt;xref:IPA.InitAttribute&gt;, which declares the constructor (and optionally other methods) as being
+<li>&lt;xref:BSIPA.Logging.Logger&gt;, the logging system.</li>
+<li>&lt;xref:BSIPA.PluginAttribute&gt;, which declares that this class is a plugin and how it should behave.</li>
+<li>&lt;xref:BSIPA.InitAttribute&gt;, which declares the constructor (and optionally other methods) as being
 used for initialization.</li>
-<li>The lifecycle event attributes &lt;xref:IPA.OnStartAttribute&gt; and &lt;xref:IPA.OnExitAttribute&gt;.</li>
+<li>The lifecycle event attributes &lt;xref:BSIPA.OnStartAttribute&gt; and &lt;xref:BSIPA.OnExitAttribute&gt;.</li>
 </ol>
 <p>I reccommend you read the docs for each of those to get an idea for what they do.</p>
 <p>It is worth noting that this example is of a mod that <em>cannot</em> be enabled and disabled at runtime, as marked by
-<a href="xref:IPA.RuntimeOptions.SingleStartInit">RuntimeOptions.SingleStartInit</a>.</p>
+<a href="xref:BSIPA.RuntimeOptions.SingleStartInit">RuntimeOptions.SingleStartInit</a>.</p>
 <h3 id="what-can-be-changed">What can be changed</h3>
 <p>Before we go adding more functionality, its worth mentioning that that is not the <em>only</em> way to have a plugin set up.</p>
 <p>For starters, we can add another <em>method</em> marked <code>[Init]</code>, and it will be called after the constructor, with the same
@@ -231,23 +231,23 @@ public Plugin(Logger logger, Config conf)
     // setup that does not require game code
 }
 </code></pre><p>For this to compile, though, we will need to add a few <code>using</code>s:</p>
-<pre><code class="lang-cs" name="Plugin.cs#usings">using IPA.Config;
-using IPA.Config.Stores;
+<pre><code class="lang-cs" name="Plugin.cs#usings">using BSIPA.Config;
+using BSIPA.Config.Stores;
 </code></pre><p>With just this, you have your config automatically loading from disk! It&#39;s even reloaded when it gets changed mid-game! You can now access
 it from anywhere by simply accessing <code>PluginConfig.Instance</code>. Make sure you don&#39;t accidentally reassign this though, as then you will loose
 your only interaction with the user&#39;s preferences.</p>
 <p>By default, it will be named the same as is in your plugin&#39;s manifest&#39;s <code>name</code> field, and will use the built-in <code>json</code> provider. This means
 that the file that will be loaded from will be <code>UserData/Demo Plugin.json</code> for our demo plugin. You can, however, control both of those by
-applying attributes to the &lt;xref:IPA.Config.Config&gt; parameter, namely &lt;xref:IPA.Config.Config.NameAttribute&gt; to control the name, and
-&lt;xref:IPA.Config.Config.PreferAttribute&gt; to control the type. If the type preferences aren&#39;t registered though, it will just fall back to JSON.</p>
+applying attributes to the &lt;xref:BSIPA.Config.Config&gt; parameter, namely &lt;xref:BSIPA.Config.Config.NameAttribute&gt; to control the name, and
+&lt;xref:BSIPA.Config.Config.PreferAttribute&gt; to control the type. If the type preferences aren&#39;t registered though, it will just fall back to JSON.</p>
 <p>The config&#39;s behaviour can be found either later here, or in the remarks section of
-&lt;xref:IPA.Config.Stores.GeneratedStore.Generated``1(IPA.Config.Config,System.Boolean)&gt;.</p>
+&lt;xref:BSIPA.Config.Stores.GeneratedStore.Generated``1(BSIPA.Config.Config,System.Boolean)&gt;.</p>
 <p>At this point, your main plugin file should look something like this:</p>
 <pre><code class="lang-cs" name="Plugin.cs">using System;
-using IPA;
-using IPA.Logging;
-using IPA.Config;
-using IPA.Config.Stores;
+using BSIPA;
+using BSIPA.Logging;
+using BSIPA.Config;
+using BSIPA.Config.Stores;
 
 namespace Demo
 {
@@ -292,23 +292,23 @@ public SubThingsObject SubThings { get; set; } = new SubThingsObject();
 <p>But there is one caveat to this: because <code>SubThingsObject</code> is a reference type, <em><code>SubThings</code> can be null</em>.</p>
 <p>This is often undesireable. The obvious solution may be to simply change it to a <code>struct</code>, but that is both not supported <em>and</em> potentially
 undesirable for other reasons we&#39;ll get to later.</p>
-<p>Instead, you can use &lt;xref:IPA.Config.Stores.Attributes.NonNullableAttribute&gt;. Change the definition of <code>SubThings</code> to this:</p>
+<p>Instead, you can use &lt;xref:BSIPA.Config.Stores.Attributes.NonNullableAttribute&gt;. Change the definition of <code>SubThings</code> to this:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#sub-basic-nonnull">[NonNullable]
 public SubThingsObject SubThings { get; set; } = new SubThingsObject();
 </code></pre><p>And add this to the <code>using</code>s:</p>
-<pre><code class="lang-cs" name="PluginConfig.cs#includes-attributes">using IPA.Config.Stores.Attributes;
+<pre><code class="lang-cs" name="PluginConfig.cs#includes-attributes">using BSIPA.Config.Stores.Attributes;
 </code></pre><p>This attribute tells the serializer that <code>null</code> is an invalid value for the config object. This does, however, require that <em>you</em> take extra care
 ensure that it never becomes null in code, as that will break the serializer.</p>
 <hr>
 <p>What about collection types?</p>
 <p>Well, you can use those too, but you have to use something new: a converter.</p>
 <p>You may be familiar with them if you have used something like the popular Newtonsoft.Json library before. In BSIPA, they lie in the
-&lt;xref:IPA.Config.Stores.Converters&gt; namespace. All converters either implement &lt;xref:IPA.Config.Stores.IValueConverter&gt; or derive from
-&lt;xref:IPA.Config.Stores.ValueConverter`1&gt;. You will mostly use them with an &lt;xref:IPA.Config.Stores.Attributes.UseConverterAttribute&gt;.</p>
+&lt;xref:BSIPA.Config.Stores.Converters&gt; namespace. All converters either implement &lt;xref:BSIPA.Config.Stores.IValueConverter&gt; or derive from
+&lt;xref:BSIPA.Config.Stores.ValueConverter`1&gt;. You will mostly use them with an &lt;xref:BSIPA.Config.Stores.Attributes.UseConverterAttribute&gt;.</p>
 <p>To use them, we&#39;ll want to import them:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#includes-attributes">using System.Collections.Generic;
-using IPA.Config.Stores;
-using IPA.Config.Stores.Converters;
+using BSIPA.Config.Stores;
+using BSIPA.Config.Stores.Converters;
 </code></pre><p>Then add a field, for example a list field:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#list-basic">[UseConverter(typeof(ListConverter&lt;string&gt;))]
 public List&lt;string&gt; ListValue { get; set; } = new List&lt;string&gt;();
@@ -318,16 +318,16 @@ an ordered array, which is then written to disk as a JSON array.</p>
 for such a member, then deciphering what exactly it means:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#set-basic">[UseConverter(typeof(CollectionConverter&lt;string, HashSet&lt;string&gt;&gt;))]
 public HashSet&lt;string&gt; SetValue { get; set; } = new HashSet&lt;string&gt;();
-</code></pre><p>The converter we&#39;re using here is &lt;xref:IPA.Config.Stores.Converters.CollectionConverter`2&gt;, a base type for converters of all kinds of
-collections. In fact, the &lt;xref:IPA.Config.Stores.Converters.ListConverter`1&gt; is derived from this, and uses it for most of its implementation.
-If a type implements &lt;xref:System.Collections.Generic.ICollection`1&gt;, &lt;xref:IPA.Config.Stores.Converters.CollectionConverter`2&gt; can convert it.</p>
-<p>It, like most other BSIPA provided aggregate converters, provides a type argument overload &lt;xref:IPA.Config.Stores.Converters.CollectionConverter`3&gt;
+</code></pre><p>The converter we&#39;re using here is &lt;xref:BSIPA.Config.Stores.Converters.CollectionConverter`2&gt;, a base type for converters of all kinds of
+collections. In fact, the &lt;xref:BSIPA.Config.Stores.Converters.ListConverter`1&gt; is derived from this, and uses it for most of its implementation.
+If a type implements &lt;xref:System.Collections.Generic.ICollection`1&gt;, &lt;xref:BSIPA.Config.Stores.Converters.CollectionConverter`2&gt; can convert it.</p>
+<p>It, like most other BSIPA provided aggregate converters, provides a type argument overload &lt;xref:BSIPA.Config.Stores.Converters.CollectionConverter`3&gt;
 to compose other converters with it to handle unusual element types.</p>
 <p>Now after all that, your plugin class has not changed, and your config class should look something like this:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#basic-complete">using System.Collections.Generic;
-using IPA.Config.Stores;
-using IPA.Config.Stores.Attributes;
-using IPA.Config.Stores.Converters;
+using BSIPA.Config.Stores;
+using BSIPA.Config.Stores.Attributes;
+using BSIPA.Config.Stores.Converters;
 
 namespace Demo
 {
@@ -405,9 +405,9 @@ written to disk. Unfortunately, any properties that can be modified while only u
 collections for example, you will have to manually call <code>Changed</code>.</p>
 <p>After doing all this, your config class should look something like this:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#basic-complete">using System.Collections.Generic;
-using IPA.Config.Stores;
-using IPA.Config.Stores.Attributes;
-using IPA.Config.Stores.Converters;
+using BSIPA.Config.Stores;
+using BSIPA.Config.Stores.Attributes;
+using BSIPA.Config.Stores.Converters;
 
 namespace Demo
 {
@@ -460,9 +460,9 @@ namespace Demo
 </code></pre><p>And now our full file looks like this:</p>
 <pre><code class="lang-cs" name="PluginConfig.cs#basic-complete">using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using IPA.Config.Stores;
-using IPA.Config.Stores.Attributes;
-using IPA.Config.Stores.Converters;
+using BSIPA.Config.Stores;
+using BSIPA.Config.Stores.Attributes;
+using BSIPA.Config.Stores.Converters;
 
 [assembly: InternalsVisibleTo(GeneratedStore.AssemblyVisibilityTarget)]
 
@@ -514,7 +514,7 @@ namespace Demo
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/nike4613/BeatSaber-IPA-Reloaded/blob/c23e7618e812219eeb8c7f9c2d843101da13700a/docs/articles/start-dev.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/nike4613/BeatSaber-IPA-Reloaded/blob/e0ca4b2573e06b7dd9c706a9bb325eb859b62e0a/docs/articles/start-dev.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
