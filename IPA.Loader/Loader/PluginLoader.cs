@@ -134,7 +134,7 @@ namespace IPA.Loader
 
                     var pluginModule = AssemblyDefinition.ReadAssembly(metadata.File.FullName, new ReaderParameters
                     {
-                        ReadingMode = ReadingMode.Immediate,
+                        ReadingMode = ReadingMode.Deferred,
                         ReadWrite = false,
                         AssemblyResolver = resolver
                     }).MainModule;
